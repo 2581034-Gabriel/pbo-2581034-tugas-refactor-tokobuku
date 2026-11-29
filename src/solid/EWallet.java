@@ -1,4 +1,14 @@
 package solid;
 
-public class EWallet {
+public class EWallet implements MetodeBayar {
+
+    @Override
+    public String getNamaMetode() {
+        return "E-Wallet (diskon 2%)";
+    }
+
+    @Override
+    public int hitungTotal(int totalBelanja) {
+        return totalBelanja * 98 / 100;
+    }
 }
