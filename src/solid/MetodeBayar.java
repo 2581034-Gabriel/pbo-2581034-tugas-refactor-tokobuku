@@ -1,8 +1,5 @@
-package solid;
-
 public interface MetodeBayar {
+    String getNama();
 
-    String getNamaMetode();
-
-    int hitungTotal(int totalBelanja);
+    int hitungTotalBayar(int totalBelanja);
 }
