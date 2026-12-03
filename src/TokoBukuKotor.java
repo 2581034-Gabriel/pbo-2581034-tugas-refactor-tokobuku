@@ -72,18 +72,6 @@ class Buku implements Produk {
     }
 }
 
-class EmailSender {
-    void kirim(String alamat, String isi) {
-        System.out.println("[EMAIL " + alamat + "] " + isi);
-    }
-}
-
-class FileRiwayat {
-    void simpan(String baris) {
-        System.out.println("[FILE riwayat.txt] " + baris);
-    }
-}
-
 class Toko {
     ArrayList<Buku> keranjang = new ArrayList<>();
     EmailSender email = new EmailSender();
@@ -184,7 +172,7 @@ class Toko {
     }
 
     String formatRupiah(int angka) {
-        return String.format("Rp%,d", angka).replace(',', '.');
+        return FormatRupiah.format(angka);
     }
 }
 
