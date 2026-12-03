@@ -1,5 +1,3 @@
-package solid;
-
 public abstract class Buku {
     private final String judul;
     private final String penulis;
@@ -23,9 +21,15 @@ public abstract class Buku {
         return harga;
     }
 
-    public abstract int getHargaAkhir();
+    public abstract int hargaAkhir();
 
-    public abstract String getKeterangan();
+    public abstract String keterangan();
 
-    public abstract void daftarKe(Keranjang keranjang);
+    // Hook: subclass mendaftarkan dirinya ke keranjang sesuai kemampuannya.
+    public void daftarkanKe(Keranjang keranjang) {
+    }
+
+    protected String slug() {
+        return judul.toLowerCase().replace(' ', '-');
+    }
 }
